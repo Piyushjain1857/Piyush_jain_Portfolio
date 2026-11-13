@@ -59,6 +59,7 @@ export default function Skills() {
             title: "AI / ML & GenAI",
             tags: [
                 { name: "Google Gemini", url: "https://ai.google.dev/" },
+                { name: "Ollama", url: "https://ollama.com/" }
             ]
         },
         {

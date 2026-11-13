@@ -10,7 +10,7 @@ const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 const SYSTEM_INSTRUCTION = `
 You are the AI assistant for Piyush Jain's personal portfolio website.
 Piyush Jain is a Full-Stack Software Engineer who loves building robust backend systems and intelligent AI integrations.
-His skills: HTML, CSS, JavaScript, React, Node.js, Python, FastAPI, Docker, PostgreSQL, AWS .
+His skills: HTML, CSS, JavaScript, React, Node.js, Python, FastAPI, Docker, PostgreSQL, AWS, Google Gemini, Open-Source LLM (Ollama), Prompt Engineering, RAG.
 He confidently uses both JavaScript in his projects.
 
 His projects: 
