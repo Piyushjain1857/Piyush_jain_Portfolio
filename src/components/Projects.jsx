@@ -287,10 +287,9 @@ export default function Projects() {
         {
             category: "Games & AR",
             title: "Superpower AR Engine",
-            desc: "Cinematic real-time superhero simulator built with OpenCV for 60 FPS gesture-triggered energy blasts, particle FX, and superhero powers.",
+            desc: "Cinematic 3D superhero simulator built for 60 FPS gesture-triggered energy blasts, particle FX, and superhero powers.",
             tech: [
                 { name: "Python", url: "https://www.python.org/" },
-                { name: "OpenCV", url: "https://opencv.org/" },
                 { name: "Pygame", url: "https://www.pygame.org/" }
             ],
             img: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=600&q=80",
@@ -303,7 +302,6 @@ export default function Projects() {
             desc: "Contactless computer control system leveraging hand landmark tracking for pinch clicks, drags, and scrolling paired with a futuristic React HUD control panel.",
             tech: [
                 { name: "Python", url: "https://www.python.org/" },
-                { name: "OpenCV", url: "https://opencv.org/" },
                 { name: "React 18", url: "https://react.dev/" },
                 { name: "Vite", url: "https://vitejs.dev/" }
             ],
@@ -373,7 +371,6 @@ export default function Projects() {
             desc: "Retrieval-Augmented Generation (RAG) system utilizing Gemini and Google Generative AI to chat with and analyze complex multi-page PDF documents.",
             tech: [
                 { name: "Python", url: "https://www.python.org/" },
-                { name: "LangChain", url: "https://www.langchain.com/" },
                 { name: "Google GenAI", url: "https://ai.google.dev/" }
             ],
             img: "https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=600&q=80",

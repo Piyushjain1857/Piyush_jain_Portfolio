@@ -59,8 +59,6 @@ export default function Skills() {
             title: "AI / ML & GenAI",
             tags: [
                 { name: "Google Gemini", url: "https://ai.google.dev/" },
-                { name: "LangChain", url: "https://www.langchain.com/" },
-                { name: "OpenCV", url: "https://opencv.org/" }
             ]
         },
         {
