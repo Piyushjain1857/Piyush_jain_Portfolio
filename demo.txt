@@ -1,0 +1,44 @@
+PROJECT PORTFOLIO | 35 SELECTED PROJECTS			
+Category	Rank	Project	GitHub / frontend (Repo Link)
+Top Projects	
+    1	AgroAi	                                https://github.com/Piyushjain1857/AgroAi-frontend
+	2	Curio	                                https://github.com/Piyushjain1857/Cloud-Based-Online-Quiz-System
+	3	Hostel Leave Management system          https://github.com/Piyushjain1857/hostel-leave-management-system-frontend
+	4	PJ-Social                           	https://github.com/Piyushjain1857/PJ-Social--Social-Media-Verification-Portal
+	5	PJ-Study                            	https://github.com/Piyushjain1857/PJ-Study
+Full-Stack Projects	
+    1	InfraWatch	                            https://github.com/Piyushjain1857/InfraWatch
+	2	SmartEval-Ai-Project	                https://github.com/Piyushjain1857/SmartEval-Ai-Project
+	3	CV-Analyser	                            https://github.com/Piyushjain1857/CV-Analyser
+	4	LogPilot-AI	                            https://github.com/Piyushjain1857/LogPilot-AI
+	5	Smart-Infrastructure-Monitoring	        https://github.com/Piyushjain1857/Smart-Infrastructure-Monitoring
+React Frontend Projects	
+    1	Maison-Doree	                        https://github.com/Piyushjain1857/Maison-Doree
+	2	Streamhub	                            https://github.com/Piyushjain1857/Streamhub
+	3	Healthcare-Appointment-system          	https://github.com/Piyushjain1857/Healthcare-Appointment-system
+	4	Travel	                                https://github.com/Piyushjain1857/Travel
+	5	FORTUNA	                                https://github.com/Piyushjain1857/FORTUNA
+Games	
+    1	Tic_Tac_Toe-Game	                    https://github.com/Piyushjain1857/Tic_Tac_Toe-Game
+	2	Chicken_Roads	                        https://github.com/Piyushjain1857/Chicken_Roads
+	3	Limbo	                                https://github.com/Piyushjain1857/Limbo
+	4	Mines	                                https://github.com/Piyushjain1857/Mines
+	5	Rock_Paper_Scisers	                    https://github.com/Piyushjain1857/Rock_Paper_Scisers
+AI, ML & Generative AI	
+    1	GenAI-Programme-to-make-pdf-analyser	https://github.com/Piyushjain1857/GenAI-Programme-to-make-pdf-analyser
+	2	TextToSqlByGenAI	                    https://github.com/Piyushjain1857/TextToSqlByGenAI
+	3	Youtube-Video-Transcribe-Summarizer	    https://github.com/Piyushjain1857/Youtube-Video-Transcribe-Summarizer
+	4	PJ-LoadLab	                            https://github.com/Piyushjain1857/PJ-LoadLab
+	5	AI-Virtual-Mouse	                    https://github.com/Piyushjain1857/AI-Virtual-Mouse
+HTML, CSS & JavaScript Projects	
+    1	Health-Center	                        https://github.com/Piyushjain1857/Health-Center
+	2	Restorent-Project	                    https://github.com/Piyushjain1857/Restorent-Project
+	3	Inner-Peace-Project	                    https://github.com/Piyushjain1857/Inner-Peace-Project
+	4	The_Bodyline_GYM	                    https://github.com/Piyushjain1857/The_Bodyline_GYM
+	5	CLUBONIX	                            https://github.com/Piyushjain1857/CLUBONIX
+Simple Projects	
+    1	Qr-Code-generator	                    https://github.com/Piyushjain1857/Qr-Code-generator
+	2	password_strength_checker	            https://github.com/Piyushjain1857/01_password_strength_checker
+	3	To-Do-List-App	                        https://github.com/Piyushjain1857/To-Do-List-App
+	4	Photo-Analyser	                        https://github.com/Piyushjain1857/Photo-Analyser
+	5	EMG-CONTROLLED-BIONIC-HAND	            https://github.com/Piyushjain1857/EMG-CONTROLLED-BIONIC-HAND

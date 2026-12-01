@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { ReactLenis } from 'lenis/react';
-import LoadingScreen from './components/LoadingScreen';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -13,19 +12,18 @@ import Chatbot from './components/Chatbot';
 import Footer from './components/Footer';
 
 export default function App() {
-    const [loadingComplete, setLoadingComplete] = useState(false);
     const [theme, setTheme] = useState(() => {
         return localStorage.getItem('portfolio-theme') || 'dark';
     });
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+        typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
 
-    // Custom Cursor / Mouse Spotlight effect
     useEffect(() => {
-        const handleMouseMove = (e) => {
-            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-        };
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const onChange = (e) => setPrefersReducedMotion(e.matches);
+        mediaQuery.addEventListener('change', onChange);
+        return () => mediaQuery.removeEventListener('change', onChange);
     }, []);
 
     // Set html element data-theme attribute when theme changes
@@ -36,8 +34,6 @@ export default function App() {
 
     // IntersectionObserver for reveal animation (supports anchor jumps and HMR)
     useEffect(() => {
-        if (!loadingComplete) return;
-
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -50,6 +46,10 @@ export default function App() {
         const observeReveals = () => {
             const revealElements = document.querySelectorAll('.reveal:not(.active)');
             revealElements.forEach(el => {
+                if (prefersReducedMotion) {
+                    el.classList.add('active');
+                    return;
+                }
                 const rect = el.getBoundingClientRect();
                 if (rect.top < window.innerHeight) {
                     el.classList.add('active');
@@ -68,33 +68,27 @@ export default function App() {
             revealObserver.disconnect();
             mutationObserver.disconnect();
         };
-    }, [loadingComplete]);
+    }, [prefersReducedMotion]);
 
     return (
-        <ReactLenis root>
-            <LoadingScreen onComplete={() => setLoadingComplete(true)} />
-            
-            {loadingComplete && (
-                <>
-                    <div className="noise-overlay"></div>
-                    <div className="mouse-spotlight"></div>
-                    
-                    <Navbar theme={theme} setTheme={setTheme} />
-                    
-                    <main>
-                        <Hero />
-                        <About />
-                        <Skills />
-                        <Projects />
-                        <Dashboard />
-                        <Terminal />
-                        <Contact />
-                    </main>
-                    
-                    <Chatbot />
-                    <Footer />
-                </>
-            )}
+        <ReactLenis root options={{ smoothWheel: !prefersReducedMotion }}>
+            <a href="#main-content" className="skip-link">Skip to main content</a>
+            <div className="noise-overlay" aria-hidden="true"></div>
+
+            <Navbar theme={theme} setTheme={setTheme} />
+
+            <main id="main-content" tabIndex={-1}>
+                <Hero />
+                <About />
+                <Skills />
+                <Projects />
+                <Dashboard />
+                <Terminal />
+                <Contact />
+            </main>
+
+            <Chatbot />
+            <Footer />
         </ReactLenis>
     );
 }

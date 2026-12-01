@@ -394,7 +394,7 @@ export const CURATED_PROJECTS = [
   },
   {
     repoName: "superpower_ar_engine",
-    category: "Games & AR",
+    category: "AI & AR Simulation",
     title: "Superpower AR Engine",
     desc: "Cinematic 3D superhero simulator built for 60 FPS gesture-triggered energy blasts, particle FX, and superhero powers.",
     tech: [
@@ -407,7 +407,7 @@ export const CURATED_PROJECTS = [
   },
   {
     repoName: "AI-Virtual-Mouse",
-    category: "Games & AR",
+    category: "AI & Vision · React",
     title: "AI Virtual Mouse & HUD",
     desc: "Contactless computer control system leveraging hand landmark tracking for pinch clicks, drags, and scrolling paired with a futuristic React HUD control panel.",
     tech: [
@@ -1037,9 +1037,9 @@ export const PROJECT_SECTIONS = [
   },
   {
     id: "html",
-    label: "HTML / CSS / JS & UI",
+    label: "Simple Projects",
     icon: "🎨",
-    subtitle: "Responsive websites, landing pages, and crafted UI experiences",
+    subtitle: "Clean, lightweight websites, landing pages, and HTML/CSS/JS builds",
   },
   {
     id: "systems",
@@ -1051,34 +1051,35 @@ export const PROJECT_SECTIONS = [
 
 const CURATED_SECTION_BY_TITLE = {
   Curio: "fullstack",
+  "Agro AI": "fullstack",
   "Hostel Leave Management": "fullstack",
   "PJ Social Verification Portal": "fullstack",
   "PJ Study Platform": "fullstack",
-  "Smart Infrastructure Monitoring": "fullstack",
 
   StreamHub: "react",
   "MediCare+": "react",
   "FORTUNA Wealth Manager": "react",
   "Express Book Store": "react",
   "FastAPI + React Finance App": "react",
+  "Smart Infrastructure Monitoring": "react",
 
   "LogPilot AI": "aiml",
   "InfraWatch AI": "aiml",
   "CV Insight AI (ATS SaaS)": "aiml",
-  "Agro AI": "aiml",
   "AI Virtual Mouse & HUD": "aiml",
   "Gemini Studio 2.5 Flash": "aiml",
   "Text to SQL with Gemini": "aiml",
   "PDF Intelligence & RAG Chatbot": "aiml",
   "YouTube Transcriber & Summarizer": "aiml",
 
-  "Superpower AR Engine": "games",
-  "Chicken Roads Arcade": "games",
+  "Superpower AR Engine": "aiml",
+
   Mines: "games",
   "Limbo Reflex Game": "games",
   "Tic Tac Toe": "games",
   "Rock Paper Scissors": "games",
   "Prompt Quizzer Game": "games",
+  "Chicken Roads Arcade": "games",
   "Radha Krishna Art Engine": "games",
 
   "Maison Dorée": "html",
@@ -1141,7 +1142,7 @@ function inferCategoryFromRepo(repo) {
     return "Systems & Hardware · GitHub";
   }
   if (repo.language === "HTML" || repo.language === "CSS") {
-    return "HTML / CSS / JS · GitHub";
+    return "Simple Projects · GitHub";
   }
   return "Full-Stack & Web · GitHub";
 }
@@ -1182,6 +1183,10 @@ export function buildProjectFromRepo(repo) {
   };
 }
 
+function normalizeProjectKey(value) {
+  return (value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
 export function mergeProjectsWithGitHub(repos) {
   const repoByLowerName = new Map();
   for (const r of repos) {
@@ -1189,9 +1194,21 @@ export function mergeProjectsWithGitHub(repos) {
   }
 
   const curatedLowerNames = new Set();
-  const enrichedCurated = CURATED_PROJECTS.map((project) => {
+  const curatedTitleKeys = new Set();
+  const seenProjectKeys = new Set();
+
+  const enrichedCurated = CURATED_PROJECTS.filter((project) => {
+    const uniqueKey = normalizeProjectKey(project.repoName || project.title);
+    if (seenProjectKeys.has(uniqueKey)) return false;
+    seenProjectKeys.add(uniqueKey);
+    curatedTitleKeys.add(normalizeProjectKey(project.title));
     if (project.repoName) {
       curatedLowerNames.add(project.repoName.toLowerCase());
+      curatedTitleKeys.add(normalizeProjectKey(project.repoName));
+    }
+    return true;
+  }).map((project) => {
+    if (project.repoName) {
       const liveRepo = repoByLowerName.get(project.repoName.toLowerCase());
       if (liveRepo) {
         return {
@@ -1214,11 +1231,18 @@ export function mergeProjectsWithGitHub(repos) {
   const newlyDiscovered = repos
     .filter((repo) => {
       const lower = repo.name.toLowerCase();
-      return (
-        !repo.fork &&
-        !curatedLowerNames.has(lower) &&
-        !KNOWN_COMPANION_OR_UTILITY_REPOS.has(lower)
-      );
+      const normName = normalizeProjectKey(repo.name);
+      if (
+        repo.fork ||
+        curatedLowerNames.has(lower) ||
+        curatedTitleKeys.has(normName) ||
+        KNOWN_COMPANION_OR_UTILITY_REPOS.has(lower) ||
+        seenProjectKeys.has(normName)
+      ) {
+        return false;
+      }
+      seenProjectKeys.add(normName);
+      return true;
     })
     .map(buildProjectFromRepo);
 

@@ -1,96 +1,124 @@
 import React, { useState, useRef, useEffect } from 'react';
-import useTilt from '../hooks/useTilt';
+
+const COMMANDS = {
+    help: "Available commands: help, about, projects, skills, contact, resume, github, theme, clear",
+    about: "Piyush Jain — Full-Stack Engineer & B.Tech CSE (AI & ML) student at K.R. Mangalam University (Sem 1 SGPA: 8.73).",
+    projects: "Top Projects: Curio AI, Hostel Leave Management, PJ Social Verification Portal, PJ Study Platform, Smart Infrastructure Monitoring. Type 'github' to view 90+ repos.",
+    skills: "Languages: Python, JavaScript, SQL | Backend: FastAPI, Node.js, Express | AI/ML: Google Gemini, Ollama | DB: PostgreSQL, SQLite, MySQL.",
+    contact: "Email: Piyushjain1857@gmail.com | Phone: +91 8595850153 | LinkedIn: linkedin.com/in/piyushjain1857",
+    resume: "Opening Piyush Jain's resume in a new tab...",
+    github: "Opening github.com/Piyushjain1857...",
+    "sudo hire piyush": "Access granted. Please send details to Piyushjain1857@gmail.com — happy to connect!",
+    theme: "Use the theme menu in the top bar to switch between Dark, Light, Cyberpunk, and Forest themes.",
+};
+
+const QUICK_COMMANDS = ['help', 'about', 'projects', 'skills', 'contact', 'clear'];
 
 export default function Terminal() {
-    const tiltRef = useTilt();
     const [history, setHistory] = useState([
         {
             type: 'output',
-            text: <>Welcome to Piyush OS v1.0.0.<br />Type 'help' to see available commands.</>
+            text: <>Piyush OS v1.1 &middot; Interactive portfolio CLI.<br />Type &apos;help&apos; or select a command below.</>
         }
     ]);
     const [inputValue, setInputValue] = useState('');
     const bodyRef = useRef(null);
+    const inputRef = useRef(null);
 
-    const commands = {
-        help: "Available commands: help, about, projects, resume, skills, contact, github, theme, clear, sudo hire piyush",
-        about: "Piyush Jain is a Full-Stack Software Engineer building scalable backend systems and intelligent AI integrations.",
-        projects: "Featured: LogPilot AI, InfraWatch AI, CV Insight AI, PJ Study, PJ LoadLab, EMG Bionic Hand, Curio AI, Agro AI, FORTUNA, Superpower AR Engine. Type 'github' to see all 90+ repos.",
-        skills: "Languages: Python, JavaScript | AI/ML & GenAI: Google Gemini, Open-Source LLMs, Ollama, Prompt Engineering, RAG | Backend: Node.js, FastAPI, PostgreSQL",
-        contact: "Email: Piyushjain1857@gmail.com | Phone: +91 8595850153",
-        resume: "Opening Piyush Jain's resume in a new tab...",
-        github: "Redirecting to GitHub...",
-        "sudo hire piyush": "Access Granted. Initializing offer letter protocols... just kidding, please email me at Piyushjain1857@gmail.com!",
-        theme: "Use the theme switcher in the navigation bar to toggle between Dark, Cyberpunk, and Forest themes.",
-    };
-
-    // Auto-scroll to bottom
     useEffect(() => {
         if (bodyRef.current) {
             bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
         }
     }, [history]);
 
+    const runCommand = (rawCmd) => {
+        const cmd = rawCmd.trim().toLowerCase();
+        setInputValue('');
+
+        if (cmd === 'clear') {
+            setHistory([]);
+            return;
+        }
+
+        if (cmd === '') {
+            setHistory((prev) => [...prev, { type: 'input', text: '' }]);
+            return;
+        }
+
+        let response;
+        if (COMMANDS[cmd] !== undefined) {
+            response = COMMANDS[cmd];
+            if (cmd === 'github') {
+                setTimeout(() => {
+                    window.open('https://github.com/Piyushjain1857', '_blank', 'noopener,noreferrer');
+                }, 600);
+            }
+            if (cmd === 'resume') {
+                setTimeout(() => {
+                    window.open('/resume.pdf', '_blank', 'noopener,noreferrer');
+                }, 500);
+            }
+        } else {
+            response = `bash: ${cmd}: command not found. Type 'help' for available commands.`;
+        }
+
+        setHistory((prev) => [
+            ...prev,
+            { type: 'input', text: cmd },
+            { type: 'output', text: response }
+        ]);
+    };
+
     const handleKeyDown = (e) => {
-        if (e.key === 'Enter') {
-            const cmd = inputValue.trim().toLowerCase();
-            setInputValue('');
-
-            // Append input command
-            const newHistory = [...history, { type: 'input', text: cmd }];
-
-            if (cmd === 'clear') {
-                setHistory([]);
-                return;
-            }
-
-            if (cmd === '') {
-                setHistory(newHistory);
-                return;
-            }
-
-            let response;
-            if (commands[cmd] !== undefined) {
-                response = commands[cmd];
-                // Handle redirect for github
-                if (cmd === 'github') {
-                    setTimeout(() => {
-                        window.open('https://github.com/Piyushjain1857', '_blank');
-                    }, 1000);
-                }
-                // Handle redirect for resume
-                if (cmd === 'resume') {
-                    setTimeout(() => {
-                        window.open('/resume.pdf', '_blank');
-                    }, 800);
-                }
-            } else {
-                response = `bash: ${cmd}: command not found. Type 'help' for available commands.`;
-            }
-
-            setHistory([...newHistory, { type: 'output', text: response }]);
+        if (e.key === 'Enter' && !e.nativeEvent?.isComposing) {
+            e.preventDefault();
+            runCommand(inputValue);
         }
     };
 
     return (
         <section id="terminal" className="section terminal-section">
             <div className="container">
-                <h2 className="section-title reveal"><span>05.</span> Interactive Terminal</h2>
-                <div ref={tiltRef} className="terminal-container reveal tilt-card">
+                <div className="section-header-block reveal">
+                    <span className="section-eyebrow">05 / Explorer</span>
+                    <h2 className="section-title">Interactive Terminal</h2>
+                </div>
+
+                <div
+                    className="terminal-container reveal"
+                    onClick={() => inputRef.current?.focus()}
+                >
                     <div className="terminal-header">
-                        <div className="terminal-buttons">
+                        <div className="terminal-buttons" aria-hidden="true">
                             <span className="t-btn close"></span>
                             <span className="t-btn minimize"></span>
                             <span className="t-btn maximize"></span>
                         </div>
-                        <div className="terminal-title">piyush@macbook:~</div>
+                        <div className="terminal-title">piyush@portfolio: ~</div>
+                        <div className="terminal-quick-actions" role="toolbar" aria-label="Quick terminal commands">
+                            {QUICK_COMMANDS.map((cmd) => (
+                                <button
+                                    key={cmd}
+                                    type="button"
+                                    className="terminal-chip"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        runCommand(cmd);
+                                        inputRef.current?.focus();
+                                    }}
+                                >
+                                    {cmd}
+                                </button>
+                            ))}
+                        </div>
                     </div>
-                    <div className="terminal-body" ref={bodyRef}>
+
+                    <div className="terminal-body" ref={bodyRef} aria-live="polite">
                         {history.map((line, idx) => (
-                            <div key={idx} className={line.type === 'output' ? 'terminal-response' : ''}>
+                            <div key={idx} className={line.type === 'output' ? 'terminal-response' : 'terminal-command-line'}>
                                 {line.type === 'input' ? (
                                     <>
-                                        <span className="prompt">piyush@macbook:~$</span> {line.text}
+                                        <span className="prompt">piyush@portfolio:~$</span> {line.text}
                                     </>
                                 ) : (
                                     line.text
@@ -98,15 +126,24 @@ export default function Terminal() {
                             </div>
                         ))}
                     </div>
+
                     <div className="terminal-input-wrapper">
-                        <span className="prompt">piyush@macbook:~$</span>
+                        <label htmlFor="terminal-input" className="visually-hidden">
+                            Enter a portfolio terminal command
+                        </label>
+                        <span className="prompt" aria-hidden="true">piyush@portfolio:~$</span>
                         <input
+                            ref={inputRef}
+                            id="terminal-input"
                             type="text"
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
                             onKeyDown={handleKeyDown}
+                            placeholder="Type 'help' and press Enter..."
                             autoComplete="off"
-                            spellCheck="false"
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
                         />
                     </div>
                 </div>

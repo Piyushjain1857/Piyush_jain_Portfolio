@@ -1,57 +1,88 @@
 import React from 'react';
-import { Terminal, Cpu, Layout, Layers } from 'react-feather';
-import useTilt from '../hooks/useTilt';
+import { Terminal, Cpu, Layout, Activity } from 'react-feather';
 
 export default function About() {
-    const tiltRef = useTilt();
+    const pillars = [
+        {
+            icon: Layout,
+            title: 'Frontend Engineering',
+            detail: 'React, Vite, accessible component systems',
+            href: '#projects',
+        },
+        {
+            icon: Terminal,
+            title: 'Backend & APIs',
+            detail: 'FastAPI, Node.js, PostgreSQL & SQLite',
+            href: '#projects',
+        },
+        {
+            icon: Cpu,
+            title: 'Applied AI / ML',
+            detail: 'Google Gemini & local Ollama pipelines',
+            href: '#skills',
+        },
+        {
+            icon: Activity,
+            title: 'Systems & Tooling',
+            detail: 'Telemetry, benchmarking & Linux workflows',
+            href: '#dashboard',
+        },
+    ];
 
     return (
         <section id="about" className="section about-section">
             <div className="container">
                 <div className="about-grid">
                     <div className="about-content reveal">
-                        <h2 className="section-title" style={{ marginBottom: '5rem' }}><span>01.</span> About Me</h2>
+                        <div className="section-header-inline">
+                            <span className="section-eyebrow">01 / Background</span>
+                            <h2 className="section-title">About Me</h2>
+                        </div>
                         <p className="about-text">
-                            I am a driven <strong>Full-Stack Software Engineer</strong> with a strong foundation in
-                            backend systems, AI/ML engineering, and web development. I thrive on architecting scalable,
-                            efficient solutions and transforming complex problems into elegant, user-centric products.
+                            I&apos;m a B.Tech CSE (Data Science &amp; AI/ML) undergraduate at{' '}
+                            <strong>K.R. Mangalam University</strong> focused on building practical full-stack
+                            software and developer tooling. I enjoy taking ideas from schema design and FastAPI or
+                            Node.js services through to clean, responsive React interfaces.
                         </p>
                         <p className="about-text">
-                            With experience across various hackathons and leadership roles, I understand that
-                            <em> <b>&quot;Consistency beats talent when talent doesn't work hard.&quot;</b></em>
+                            Alongside coursework (Semester 1 SGPA 8.73, Dean&apos;s Honour Certificate), I serve as
+                            Class Representative for Section B, helped organize <strong>AI Buildathon 2.0</strong>,
+                            and actively maintain open-source experiments across monitoring, EdTech, and local LLM tooling.
                         </p>
                         <div className="about-highlights">
-                            <a href="https://roadmap.sh/frontend" target="_blank" rel="noopener noreferrer" className="highlight-item" style={{ textDecoration: 'none', color: 'inherit' }}>
-                                <Layout size={18} />
-                                <span>Frontend Magic</span>
-                            </a>
-                            <a href="https://roadmap.sh/backend" target="_blank" rel="noopener noreferrer" className="highlight-item" style={{ textDecoration: 'none', color: 'inherit' }}>
-                                <Terminal size={18} />
-                                <span>Backend Architect</span>
-                            </a>
-                            <a href="https://roadmap.sh/full-stack" target="_blank" rel="noopener noreferrer" className="highlight-item" style={{ textDecoration: 'none', color: 'inherit' }}>
-                                <Layers size={18} />
-                                <span>Full Stack Developer</span>
-                            </a>
-                            <a href="https://roadmap.sh/ai-data-scientist" target="_blank" rel="noopener noreferrer" className="highlight-item" style={{ textDecoration: 'none', color: 'inherit' }}>
-                                <Cpu size={18} />
-                                <span>AI Integrations</span>
-                            </a>
+                            {pillars.map(({ icon: Icon, title, detail, href }) => (
+                                <a key={title} href={href} className="highlight-item">
+                                    <span className="highlight-icon" aria-hidden="true">
+                                        <Icon size={17} />
+                                    </span>
+                                    <span className="highlight-copy">
+                                        <span className="highlight-title">{title}</span>
+                                        <span className="highlight-sub">{detail}</span>
+                                    </span>
+                                </a>
+                            ))}
                         </div>
                     </div>
-                    <div ref={tiltRef} className="about-image-wrapper reveal tilt-card">
-                        <div className="about-image-border"></div>
-                        <img
-                            src="/assets/profile.jpg"
-                            alt="Piyush Jain"
-                            className="about-image"
-                            onError={(e) => {
-                                e.target.onerror = null;
-                                e.target.src = 'https://via.placeholder.com/400x500/0a0a0a/6366f1?text=Piyush+Jain';
-                            }}
-                        />
-                        <div className="about-glow"></div>
-                    </div>
+
+                    <figure className="about-image-wrapper reveal">
+                        <div className="about-image-frame">
+                            <img
+                                src="/assets/profile.jpg"
+                                alt="Portrait of Piyush Jain"
+                                className="about-image"
+                                loading="lazy"
+                                onError={(e) => {
+                                    e.target.onerror = null;
+                                    e.target.style.display = 'none';
+                                }}
+                            />
+                        </div>
+                        <figcaption className="about-image-caption">
+                            <span>Piyush Jain</span>
+                            <span className="caption-sep" aria-hidden="true">&middot;</span>
+                            <span>B.Tech AI &amp; ML, Gurugram</span>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>

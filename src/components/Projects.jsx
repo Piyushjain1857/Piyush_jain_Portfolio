@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { GitHub, ExternalLink, Play, Star, GitBranch, RefreshCw, Search } from 'react-feather';
-import useTilt from '../hooks/useTilt';
 import {
     GITHUB_REPOS_URL,
     PROJECT_SECTIONS,
@@ -8,17 +7,14 @@ import {
     getRepoDescription,
     buildFallbackImageSvg,
     getProjectSection,
-    matchesProjectFilter,
     mergeProjectsWithGitHub,
     getInitialGitHubRepos,
     fetchAllGitHubRepos
 } from '../data/githubProjects';
 
 function ProjectCard({ project }) {
-    const tiltRef = useTilt();
-
     return (
-        <div ref={tiltRef} className="project-card tilt-card">
+        <article className="project-card">
             <div className="project-img-wrapper">
                 <div className="project-overlay"></div>
                 <img
@@ -57,7 +53,7 @@ function ProjectCard({ project }) {
                     )}
                 </div>
             </div>
-        </div>
+        </article>
     );
 }
 
@@ -194,27 +190,38 @@ export default function Projects() {
 
     const allProjects = useMemo(() => mergeProjectsWithGitHub(repoState.repos), [repoState.repos]);
 
-    const groupedSections = useMemo(() => {
+    // Assign each unique project strictly to a single section so no project repeats across categories
+    const sectionBuckets = useMemo(() => {
         const buckets = new Map(PROJECT_SECTIONS.map((sec) => [sec.id, []]));
+        const assignedKeys = new Set();
+
         for (const project of allProjects) {
+            const uniqueKey = (project.repoName || project.title || '').toLowerCase().trim();
+            if (!uniqueKey || assignedKeys.has(uniqueKey)) continue;
+            assignedKeys.add(uniqueKey);
+
             const secId = getProjectSection(project);
             if (!buckets.has(secId)) buckets.set(secId, []);
             buckets.get(secId).push(project);
         }
+        return buckets;
+    }, [allProjects]);
+
+    const groupedSections = useMemo(() => {
         return PROJECT_SECTIONS
             .map((sec) => ({
                 ...sec,
-                projects: buckets.get(sec.id) || []
+                projects: sectionBuckets.get(sec.id) || []
             }))
             .filter((sec) => sec.projects.length > 0);
-    }, [allProjects]);
+    }, [sectionBuckets]);
 
     const filterTabs = [
         { id: 'fullstack', label: '⭐ Top Projects' },
         { id: 'react', label: '⚛️ Frontend Only (React)' },
         { id: 'aiml', label: '🤖 AI / ML & GenAI' },
         { id: 'games', label: '🎮 Games & AR' },
-        { id: 'html', label: '🎨 HTML / CSS / JS' },
+        { id: 'html', label: '🎨 Simple Projects' },
         { id: 'systems', label: '⚙️ Systems & Hardware' },
         { id: 'all', label: 'All Sections' },
         { id: 'github', label: '🐙 All GitHub Repos' }
@@ -222,8 +229,8 @@ export default function Projects() {
 
     const filteredProjects = useMemo(() => {
         if (activeFilter === 'github' || activeFilter === 'all') return [];
-        return allProjects.filter((p) => matchesProjectFilter(p, activeFilter));
-    }, [allProjects, activeFilter]);
+        return sectionBuckets.get(activeFilter) || [];
+    }, [sectionBuckets, activeFilter]);
 
     const activeSectionMeta = useMemo(
         () => PROJECT_SECTIONS.find((sec) => sec.id === activeFilter) || null,
@@ -261,7 +268,12 @@ export default function Projects() {
 
     const getCount = (id) => {
         if (id === 'github') return repoState.repos.length;
-        return allProjects.filter((p) => matchesProjectFilter(p, id)).length;
+        if (id === 'all') {
+            let total = 0;
+            for (const list of sectionBuckets.values()) total += list.length;
+            return total;
+        }
+        return (sectionBuckets.get(id) || []).length;
     };
 
     const sourceRepoCount = useMemo(
@@ -273,7 +285,10 @@ export default function Projects() {
     return (
         <section id="projects" className="section projects-section">
             <div className="container">
-                <h2 className="section-title"><span>03.</span> Projects</h2>
+                <div className="section-header-block reveal">
+                    <span className="section-eyebrow">03 / Selected Work</span>
+                    <h2 className="section-title">Projects</h2>
+                </div>
 
                 {/* Category / Section Navigation */}
                 <div className="projects-filter">
