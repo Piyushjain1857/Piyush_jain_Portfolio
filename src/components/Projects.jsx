@@ -11,7 +11,7 @@ import {
 } from '../data/githubProjects';
 
 function ProjectCard({ project }) {
-    const hasHostLink = Boolean(project.demo && project.demo !== '#');
+    const hasHostLink = Boolean(!project.hideLive && project.demo && project.demo !== '#');
     const isGame = project.section === 'games' || project.category.includes('Game');
 
     return (

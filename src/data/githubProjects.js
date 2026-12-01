@@ -152,7 +152,8 @@ export const CURATED_PROJECTS = [
     tech: mkTech(["React", "FastAPI", "Python"]),
     img: "/assets/agro_ai.png",
     github: "https://github.com/Piyushjain1857/AgroAi-frontend",
-    // demo: "https://agro-ai-frontend-xi.vercel.app",
+    demo: "#",
+    hideLive: true,
   },
   {
     section: "top",
@@ -602,8 +603,9 @@ export function mergeProjectsWithGitHub(repos) {
 
     if (!liveRepo) return project;
 
-    const hostedUrl =
-      project.demo && project.demo !== "#"
+    const hostedUrl = project.hideLive
+      ? "#"
+      : project.demo && project.demo !== "#"
         ? project.demo
         : liveRepo.homepage && liveRepo.homepage.trim()
           ? liveRepo.homepage.trim()
