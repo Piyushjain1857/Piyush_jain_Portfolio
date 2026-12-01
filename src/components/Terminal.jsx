@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 
 const COMMANDS = {
     help: "Available commands: help, about, projects, skills, contact, resume, github, theme, clear",
-    about: "Piyush Jain — Full-Stack Engineer & B.Tech CSE (AI & ML) student at K.R. Mangalam University (Sem 1 SGPA: 8.73).",
+    about: "Piyush Jain — Full-Stack Engineer & B.Tech CSE (AI & ML) student at K.R. Mangalam University",
     projects: "Top Projects: Curio AI, Hostel Leave Management, PJ Social Verification Portal, PJ Study Platform, Smart Infrastructure Monitoring. Type 'github' to view 90+ repos.",
     skills: "Languages: Python, JavaScript, SQL | Backend: FastAPI, Node.js, Express | AI/ML: Google Gemini, Ollama | DB: PostgreSQL, SQLite, MySQL.",
     contact: "Email: Piyushjain1857@gmail.com | Phone: +91 8595850153 | LinkedIn: linkedin.com/in/piyushjain1857",

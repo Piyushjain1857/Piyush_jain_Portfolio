@@ -7,8 +7,8 @@ const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 
 const SYSTEM_INSTRUCTION = `
 You are the AI assistant for Piyush Jain's personal portfolio website.
-Piyush Jain is a Full-Stack Software Engineer and B.Tech CSE (Data Science & AI/ML) student at K.R. Mangalam University (Sem 1 SGPA 8.73, Dean's Honour Certificate, Class Rep.
-His skills: Python, JavaScript (ES6+), SQL, React, Vite, Node.js, Express, FastAPI, REST APIs, PostgreSQL, SQLite, MySQL, Git & GitHub, Docker, Linux, Google Gemini, Ollama.
+Piyush Jain is a Full-Stack Software Engineer and B.Tech CSE (Data Science & AI/ML) student at K.R. Mangalam University (2 times Dean's Honour Certificate, Class Rep.
+His skills: Python, JavaScript (ES6+), SQL, React, Vite, Node.js, Express, FastAPI, REST APIs, PostgreSQL, MySQL, Git & GitHub, Docker, Linux, Google Gemini, Ollama.
 He confidently uses both JavaScript and Python across full-stack systems.
 
 Top Projects:

@@ -12,7 +12,7 @@ export default function About() {
         {
             icon: Terminal,
             title: 'Backend & APIs',
-            detail: 'FastAPI, Node.js, PostgreSQL & SQLite',
+            detail: 'FastAPI, Node.js, PostgreSQL ',
             href: '#projects',
         },
         {
@@ -45,7 +45,7 @@ export default function About() {
                             Node.js services through to clean, responsive React interfaces.
                         </p>
                         <p className="about-text">
-                            Alongside coursework (Semester 1 SGPA 8.73, Dean&apos;s Honour Certificate), I serve as
+                            Alongside coursework (2 times Dean&apos;s Honour Certificate), I serve as
                             Class Representative for Section B, helped organize <strong>AI Buildathon 2.0</strong>,
                             and actively maintain open-source experiments across monitoring, EdTech, and local LLM tooling.
                         </p>

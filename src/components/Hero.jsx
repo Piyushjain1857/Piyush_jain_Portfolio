@@ -81,16 +81,16 @@ export default function Hero() {
 
                     <div className="snapshot-metrics">
                         <div className="snapshot-metric">
-                            <span className="metric-num">90+</span>
+                            <span className="metric-num">85+</span>
                             <span className="metric-desc">Public GitHub Repositories</span>
                         </div>
                         <div className="snapshot-metric">
-                            <span className="metric-num">406+</span>
+                            <span className="metric-num">400+</span>
                             <span className="metric-desc">LeetCode Problems Solved</span>
                         </div>
                         <div className="snapshot-metric">
-                            <span className="metric-num">8.73</span>
-                            <span className="metric-desc">Sem 1 SGPA &middot; Dean&apos;s Honour</span>
+                            <span className="metric-num">2 Times</span>
+                            <span className="metric-desc">Dean&apos;s Honour Certificate</span>
                         </div>
                     </div>
 
