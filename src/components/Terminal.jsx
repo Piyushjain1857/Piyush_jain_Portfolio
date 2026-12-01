@@ -139,7 +139,7 @@ export default function Terminal() {
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder="Type 'help' and press Enter..."
+                            placeholder="Type 'help' + Enter..."
                             autoComplete="off"
                             autoCapitalize="none"
                             autoCorrect="off"

@@ -46,8 +46,8 @@ export default function About() {
                         </p>
                         <p className="about-text">
                             Alongside coursework (2 times Dean&apos;s Honour Certificate), I serve as
-                            Class Representative for Section B, helped organize <strong>AI Buildathon 2.0</strong>,
-                            and actively maintain open-source experiments across monitoring, EdTech, and local LLM tooling.
+                            Class Representative for Section B, helped organize <strong>AI Buildathon 2.0, Idea Thon 2.0 </strong>
+                            and actively maintain open-source experiments and LeetCode & Data Structures & Algorithms.
                         </p>
                         <div className="about-highlights">
                             {pillars.map(({ icon: Icon, title, detail, href }) => (
