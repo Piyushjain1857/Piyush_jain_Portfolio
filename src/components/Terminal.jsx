@@ -15,7 +15,7 @@ export default function Terminal() {
     const commands = {
         help: "Available commands: help, about, projects, resume, skills, contact, github, theme, clear, sudo hire piyush",
         about: "Piyush Jain is a Full-Stack Software Engineer building scalable backend systems and intelligent AI integrations.",
-        projects: "Featured: Superpower AR Engine, Chicken Roads, Mines, Curio AI, Agro AI, Hostel Leave Management, FORTUNA. Type 'github' to see all 75+ repos.",
+        projects: "Featured: LogPilot AI, InfraWatch AI, CV Insight AI, PJ Study, PJ LoadLab, EMG Bionic Hand, Curio AI, Agro AI, FORTUNA, Superpower AR Engine. Type 'github' to see all 90+ repos.",
         skills: "Languages: Python, JavaScript | AI/ML & GenAI: Google Gemini, Open-Source LLMs, Ollama, Prompt Engineering, RAG | Backend: Node.js, FastAPI, PostgreSQL",
         contact: "Email: Piyushjain1857@gmail.com | Phone: +91 8595850153",
         resume: "Opening Piyush Jain's resume in a new tab...",

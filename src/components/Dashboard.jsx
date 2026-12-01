@@ -3,9 +3,12 @@ import { GitHub, ExternalLink } from 'react-feather';
 
 const LANG_COLORS = {
     JavaScript: '#f1e05a',
+    TypeScript: '#3178c6',
     Python: '#3572A5',
     HTML: '#e34c26',
     CSS: '#563d7c',
+    C: '#555555',
+    'C++': '#f34b7d',
     Go: '#00ADD8',
     Rust: '#dea584',
     Ruby: '#701516',
@@ -41,20 +44,22 @@ const getDefaultGithubData = () => {
             name: 'Piyush Jain',
             avatar_url: 'https://avatars.githubusercontent.com/u/233005133?v=4',
             html_url: 'https://github.com/Piyushjain1857',
-            public_repos: 79,
+            public_repos: 90,
             followers: 7
         },
         repos: [],
         ownRepos: [],
-        totalStars: 48,
+        totalStars: 210,
         totalForks: 14,
         langEntries: [
-            ['JavaScript', 26],
-            ['Python', 21],
-            ['HTML', 12],
-            ['CSS', 11]
+            ['JavaScript', 34],
+            ['Python', 22],
+            ['HTML', 15],
+            ['CSS', 12],
+            ['C', 1],
+            ['C++', 1]
         ],
-        langTotal: 72,
+        langTotal: 85,
         bucketValues: bucketValues,
         monthFullLabels: monthFullLabels,
         monthKeys: monthKeys,

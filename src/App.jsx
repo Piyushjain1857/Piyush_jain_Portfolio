@@ -34,26 +34,40 @@ export default function App() {
         localStorage.setItem('portfolio-theme', theme);
     }, [theme]);
 
-    // IntersectionObserver for reveal animation
+    // IntersectionObserver for reveal animation (supports anchor jumps and HMR)
     useEffect(() => {
         if (!loadingComplete) return;
 
-        // Give React a small tick to render everything
-        const timer = setTimeout(() => {
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.01, rootMargin: "0px 0px -20px 0px" });
 
-            revealElements.forEach(el => revealObserver.observe(el));
-        }, 100);
+        const observeReveals = () => {
+            const revealElements = document.querySelectorAll('.reveal:not(.active)');
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('active');
+                } else {
+                    revealObserver.observe(el);
+                }
+            });
+        };
 
-        return () => clearTimeout(timer);
+        const timer = setTimeout(observeReveals, 50);
+        const mutationObserver = new MutationObserver(observeReveals);
+        mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+        return () => {
+            clearTimeout(timer);
+            revealObserver.disconnect();
+            mutationObserver.disconnect();
+        };
     }, [loadingComplete]);
 
     return (
