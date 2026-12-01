@@ -1,123 +1,172 @@
 import React from 'react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { Mail, ArrowRight, Code, Globe } from 'react-feather';
+import { Mail, ArrowRight, ArrowUp, Code, Globe, MapPin, FileText } from 'react-feather';
 
-const Footer = () => {
+const EXPLORE_LINKS = [
+    { href: '#home', label: 'Home' },
+    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#dashboard', label: 'Dashboard' },
+    { href: '#terminal', label: 'Terminal' },
+    { href: '#contact', label: 'Contact' },
+];
+
+const FOCUS_AREAS = [
+    { href: '#skills', label: 'Frontend Systems' },
+    { href: '#skills', label: 'Backend & REST APIs' },
+    { href: '#projects', label: 'Full-Stack Web Apps' },
+    { href: '#projects', label: 'Applied GenAI & RAG' },
+];
+
+export default function Footer() {
     return (
-        <footer className="premium-footer">
-            <div className="premium-footer-container">
+        <footer className="site-footer" aria-label="Footer">
+            <div className="container">
+                <div className="footer-surface">
+                    {/* Top Callout Banner */}
+                    <div className="footer-banner">
+                        <div className="footer-banner-copy">
+                            <span className="footer-availability">
+                                <span className="pulse-dot" aria-hidden="true"></span>
+                                Available for SWE &amp; AI/ML Roles
+                            </span>
+                            <h2 className="footer-headline">
+                                Let&apos;s build something reliable together.
+                            </h2>
+                            <p className="footer-subline">
+                                Open to software engineering internships, full-stack systems, and applied AI collaborations.
+                            </p>
+                        </div>
 
-                <div className="footer-top-section">
-                    <div className="footer-cta">
-                        <h3>HAVE AN ENGINEERING PROBLEM TO SOLVE?</h3>
-                        <a href="#contact" className="footer-cta-link">
-                            LET&apos;S WORK TOGETHER <ArrowRight size={24} className="cta-arrow" aria-hidden="true" />
-                        </a>
-                    </div>
-                    <div className="footer-email-box">
-                        <a href="https://linkedin.com/in/piyushjain1857" target="_blank" rel="noopener noreferrer" className="contact-link">
-                            <FaLinkedinIn size={16} className="contact-icon" aria-hidden="true" />
-                            <span>linkedin.com/in/piyushjain1857</span>
-                        </a>
-                        <a href="mailto:Piyushjain1857@gmail.com" className="contact-link">
-                            <Mail size={16} className="contact-icon" aria-hidden="true" />
-                            <span>Piyushjain1857@gmail.com</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div className="footer-divider" aria-hidden="true"></div>
-
-                <div className="footer-middle-section">
-                    <div className="footer-col">
-                        <h4>NAVIGATION</h4>
-                        <div className="footer-links-row">
-                            <a href="#home">Home</a>
-                            <a href="#about">About</a>
-                            <a href="#skills">Skills</a>
-                            <a href="#projects">Projects</a>
-                            <a href="#dashboard">Dashboard</a>
-                            <a href="#terminal">Terminal</a>
-                            <a href="#contact">Contact</a>
+                        <div className="footer-banner-actions">
+                            <a href="mailto:Piyushjain1857@gmail.com" className="btn btn-primary">
+                                <Mail size={16} aria-hidden="true" />
+                                <span>Email Me</span>
+                                <ArrowRight size={16} aria-hidden="true" />
+                            </a>
+                            <a
+                                href="/resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn btn-outline"
+                            >
+                                <FileText size={16} aria-hidden="true" />
+                                <span>Resume ↗</span>
+                            </a>
                         </div>
                     </div>
-                    <div className="footer-col">
-                        <h4>PROFILES</h4>
-                        <div className="footer-links-row">
-                            <a href="https://github.com/Piyushjain1857" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            <a href="https://linkedin.com/in/piyushjain1857" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                            <a href="https://leetcode.com/u/piyushjain1857/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-                            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+
+                    <div className="footer-divider" aria-hidden="true"></div>
+
+                    {/* Structured Multi-Column Navigation */}
+                    <div className="footer-main-grid">
+                        <div className="footer-brand-col">
+                            <a href="#home" className="footer-logo">
+                                Piyush<span>.</span>
+                            </a>
+                            <p className="footer-bio">
+                                Full-Stack Engineer &amp; B.Tech CSE (AI &amp; ML) undergraduate crafting fast web interfaces, Python/Node.js APIs, and intelligent developer tooling.
+                            </p>
+                            <div className="footer-meta-list">
+                                <a href="mailto:Piyushjain1857@gmail.com" className="footer-meta-item">
+                                    <Mail size={14} aria-hidden="true" />
+                                    <span>Piyushjain1857@gmail.com</span>
+                                </a>
+                                <span className="footer-meta-item footer-meta-muted">
+                                    <MapPin size={14} aria-hidden="true" />
+                                    <span>Gurugram, India</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div className="footer-nav-col">
+                            <h3 className="footer-col-title">Navigation</h3>
+                            <ul className="footer-link-list footer-link-list--two-col">
+                                {EXPLORE_LINKS.map((item) => (
+                                    <li key={item.href}>
+                                        <a href={item.href}>{item.label}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="footer-focus-col">
+                            <h3 className="footer-col-title">Focus Areas</h3>
+                            <ul className="footer-link-list">
+                                {FOCUS_AREAS.map((item) => (
+                                    <li key={item.label}>
+                                        <a href={item.href}>{item.label}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="footer-connect-col">
+                            <h3 className="footer-col-title">Connect</h3>
+                            <ul className="footer-social-grid">
+                                <li>
+                                    <a
+                                        href="https://github.com/Piyushjain1857"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="footer-social-pill"
+                                    >
+                                        <FaGithub className="social-icon github" aria-hidden="true" />
+                                        <span>GitHub</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="https://linkedin.com/in/piyushjain1857"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="footer-social-pill"
+                                    >
+                                        <FaLinkedinIn className="social-icon linkedin" aria-hidden="true" />
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="https://leetcode.com/u/piyushjain1857/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="footer-social-pill"
+                                    >
+                                        <Code size={15} className="social-icon leetcode" aria-hidden="true" />
+                                        <span>LeetCode</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="https://vercel.com/piyushjain1857-8221s-projects"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="footer-social-pill"
+                                    >
+                                        <Globe size={15} className="social-icon vercel" aria-hidden="true" />
+                                        <span>Vercel</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </div>
                     </div>
-                </div>
 
-                <div className="footer-divider" aria-hidden="true"></div>
-
-                <div className="footer-grid-section">
-                    <div className="footer-grid-col">
-                        <h4>FOCUS AREAS</h4>
-                        <ul>
-                            <li><a href="#skills">Frontend Engineering</a></li>
-                            <li><a href="#skills">Backend &amp; REST APIs</a></li>
-                            <li><a href="#skills">Full-Stack Web Apps</a></li>
-                            <li><a href="#skills">AI Integrations</a></li>
-                            <li><a href="#skills">System Telemetry</a></li>
-                        </ul>
-                    </div>
-                    <div className="footer-grid-col">
-                        <h4>CORE STACK</h4>
-                        <ul>
-                            <li><a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React</a></li>
-                            <li><a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Node.js</a></li>
-                            <li><a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python</a></li>
-                            <li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">FastAPI</a></li>
-                            <li><a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">PostgreSQL</a></li>
-                        </ul>
-                    </div>
-                    <div className="footer-grid-col">
-                        <h4>LINKS</h4>
-                        <ul className="footer-social-list">
-                            <li>
-                                <a href="https://github.com/Piyushjain1857" target="_blank" rel="noopener noreferrer">
-                                    <FaGithub className="social-icon github" aria-hidden="true" /> GitHub
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://linkedin.com/in/piyushjain1857" target="_blank" rel="noopener noreferrer">
-                                    <FaLinkedinIn className="social-icon linkedin" aria-hidden="true" /> LinkedIn
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://leetcode.com/u/piyushjain1857/" target="_blank" rel="noopener noreferrer">
-                                    <Code size={15} className="social-icon leetcode" aria-hidden="true" /> LeetCode
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://vercel.com/piyushjain1857-8221s-projects" target="_blank" rel="noopener noreferrer">
-                                    <Globe size={15} className="social-icon vercel" aria-hidden="true" /> Vercel
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-
-            <div className="footer-bottom-bar">
-                <div className="footer-bottom-container">
-                    <div className="copyright">
-                        &copy; {new Date().getFullYear()} PIYUSH JAIN. BUILT WITH REACT &amp; VITE.
-                    </div>
-                    <div className="status-badges">
-                        <div className="status-pill green">
-                            <span className="pulse-dot" aria-hidden="true"></span> AVAILABLE FOR OPPORTUNITIES
+                    {/* Bottom Legal & Utility Row */}
+                    <div className="footer-bottom-bar">
+                        <p className="footer-copyright">
+                            &copy; {new Date().getFullYear()} Designed &amp; Developed by Piyush Jain.
+                        </p>
+                        <div className="footer-bottom-actions">
+                            <a href="#home" className="footer-top-btn">
+                                <span>Back to top</span>
+                                <ArrowUp size={14} aria-hidden="true" />
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
     );
-};
-
-export default Footer;
+}

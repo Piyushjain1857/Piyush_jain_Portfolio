@@ -92,7 +92,7 @@ export default function Navbar({ theme, setTheme }) {
                         className="nav-link mobile-resume-link"
                         onClick={() => setMobileMenuOpen(false)}
                     >
-                        Resume &nearr;
+                        Resume ↗
                     </a>
                 </div>
 

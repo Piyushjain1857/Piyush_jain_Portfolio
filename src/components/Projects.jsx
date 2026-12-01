@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { GitHub, ExternalLink, Play, Star } from 'react-feather';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { GitHub, ExternalLink, Play, Star, ChevronDown, Check } from 'react-feather';
 import {
     GITHUB_REPOS_URL,
     PROJECT_SECTIONS,
@@ -76,7 +76,26 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
     const [activeFilter, setActiveFilter] = useState('top');
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [repoState, setRepoState] = useState(() => getInitialGitHubRepos());
+    const mobileMenuRef = useRef(null);
+
+    useEffect(() => {
+        const handleOutside = (e) => {
+            if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
+                setMobileMenuOpen(false);
+            }
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setMobileMenuOpen(false);
+        };
+        document.addEventListener('mousedown', handleOutside);
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.removeEventListener('mousedown', handleOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, []);
 
     useEffect(() => {
         let isMounted = true;
@@ -125,10 +144,19 @@ export default function Projects() {
     const filterTabs = [
         ...PROJECT_SECTIONS.map((sec) => ({
             id: sec.id,
+            icon: sec.icon,
+            text: sec.label,
             label: `${sec.icon} ${sec.label}`,
         })),
-        { id: 'all', label: 'All Categories' },
+        { id: 'all', icon: '🗂️', text: 'All Categories', label: 'All Categories' },
     ];
+
+    const activeTabMeta = filterTabs.find((t) => t.id === activeFilter) || filterTabs[0];
+
+    const handleSelectCategory = (id) => {
+        setActiveFilter(id);
+        setMobileMenuOpen(false);
+    };
 
     const filteredProjects = useMemo(() => {
         if (activeFilter === 'all') return [];
@@ -157,7 +185,7 @@ export default function Projects() {
                     <h2 className="section-title">Projects</h2>
                 </div>
 
-                {/* Category Navigation */}
+                {/* Desktop / Tablet Category Tabs */}
                 <div className="projects-filter" role="tablist" aria-label="Project categories">
                     {filterTabs.map((tab) => (
                         <button
@@ -172,6 +200,55 @@ export default function Projects() {
                             <span className="project-filter-badge">{getCount(tab.id)}</span>
                         </button>
                     ))}
+                </div>
+
+                {/* Mobile Compact Category Selector Menu */}
+                <div className={`projects-mobile-menu ${mobileMenuOpen ? 'open' : ''}`} ref={mobileMenuRef}>
+                    <button
+                        type="button"
+                        className="projects-mobile-trigger"
+                        aria-expanded={mobileMenuOpen}
+                        aria-haspopup="listbox"
+                        aria-label="Filter projects by category"
+                        onClick={() => setMobileMenuOpen((prev) => !prev)}
+                    >
+                        <span className="projects-mobile-current">
+                            <span className="projects-mobile-icon" aria-hidden="true">{activeTabMeta.icon}</span>
+                            <span className="projects-mobile-label">{activeTabMeta.text}</span>
+                            <span className="project-filter-badge projects-mobile-count">{getCount(activeTabMeta.id)}</span>
+                        </span>
+                        <span className="projects-mobile-action">
+                            <span className="projects-mobile-hint">{mobileMenuOpen ? 'Close' : 'Switch'}</span>
+                            <ChevronDown size={16} className={`projects-mobile-chevron ${mobileMenuOpen ? 'rotated' : ''}`} aria-hidden="true" />
+                        </span>
+                    </button>
+
+                    {mobileMenuOpen && (
+                        <div className="projects-mobile-dropdown" role="listbox" aria-label="Project categories">
+                            {filterTabs.map((tab) => {
+                                const isActive = activeFilter === tab.id;
+                                return (
+                                    <button
+                                        key={tab.id}
+                                        type="button"
+                                        role="option"
+                                        aria-selected={isActive}
+                                        className={`projects-mobile-option ${isActive ? 'active' : ''}`}
+                                        onClick={() => handleSelectCategory(tab.id)}
+                                    >
+                                        <span className="projects-mobile-option-left">
+                                            <span className="projects-mobile-icon" aria-hidden="true">{tab.icon}</span>
+                                            <span className="projects-mobile-option-label">{tab.text}</span>
+                                        </span>
+                                        <span className="projects-mobile-option-right">
+                                            <span className="project-filter-badge">{getCount(tab.id)}</span>
+                                            {isActive && <Check size={15} className="projects-mobile-check" aria-hidden="true" />}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    )}
                 </div>
 
                 {activeFilter === 'all' ? (
