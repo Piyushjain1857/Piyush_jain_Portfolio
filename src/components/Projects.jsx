@@ -3,9 +3,12 @@ import { GitHub, ExternalLink, Play, Star, GitBranch, RefreshCw, Search } from '
 import useTilt from '../hooks/useTilt';
 import {
     GITHUB_REPOS_URL,
+    PROJECT_SECTIONS,
     getLangColor,
     getRepoDescription,
     buildFallbackImageSvg,
+    getProjectSection,
+    matchesProjectFilter,
     mergeProjectsWithGitHub,
     getInitialGitHubRepos,
     fetchAllGitHubRepos
@@ -142,31 +145,8 @@ function GitHubRepoCard({ repo }) {
     );
 }
 
-function matchesFilter(project, filterId) {
-    const cat = project.category || '';
-    if (filterId === 'all') return true;
-    if (filterId === 'games') return cat.includes('Game') || cat.includes('AR');
-    if (filterId === 'ai') return cat.includes('AI') || cat.includes('Machine Learning') || cat.includes('Security');
-    if (filterId === 'web') {
-        return (
-            cat.includes('Full-Stack') ||
-            cat.includes('Web') ||
-            cat.includes('React / Vite') ||
-            cat.includes('Healthcare') ||
-            cat.includes('Entertainment')
-        );
-    }
-    if (filterId === 'systems') {
-        return cat.includes('Systems') || cat.includes('Hardware') || cat.includes('DevTools');
-    }
-    if (filterId === 'ui') {
-        return (cat.includes('HTML') || cat.includes('UI')) && !cat.includes('Game');
-    }
-    return true;
-}
-
 export default function Projects() {
-    const [activeFilter, setActiveFilter] = useState('all');
+    const [activeFilter, setActiveFilter] = useState('fullstack');
     const [repoState, setRepoState] = useState(() => getInitialGitHubRepos());
     const [isSyncing, setIsSyncing] = useState(false);
     const [syncError, setSyncError] = useState(null);
@@ -214,20 +194,41 @@ export default function Projects() {
 
     const allProjects = useMemo(() => mergeProjectsWithGitHub(repoState.repos), [repoState.repos]);
 
+    const groupedSections = useMemo(() => {
+        const buckets = new Map(PROJECT_SECTIONS.map((sec) => [sec.id, []]));
+        for (const project of allProjects) {
+            const secId = getProjectSection(project);
+            if (!buckets.has(secId)) buckets.set(secId, []);
+            buckets.get(secId).push(project);
+        }
+        return PROJECT_SECTIONS
+            .map((sec) => ({
+                ...sec,
+                projects: buckets.get(sec.id) || []
+            }))
+            .filter((sec) => sec.projects.length > 0);
+    }, [allProjects]);
+
     const filterTabs = [
-        { id: 'all', label: 'All Projects' },
+        { id: 'fullstack', label: '⭐ Top Projects' },
+        { id: 'react', label: '⚛️ Frontend Only (React)' },
+        { id: 'aiml', label: '🤖 AI / ML & GenAI' },
         { id: 'games', label: '🎮 Games & AR' },
-        { id: 'ai', label: '🤖 AI & GenAI' },
-        { id: 'web', label: '🌐 Full-Stack & Web' },
+        { id: 'html', label: '🎨 HTML / CSS / JS' },
         { id: 'systems', label: '⚙️ Systems & Hardware' },
-        { id: 'ui', label: '✨ UI & Design' },
+        { id: 'all', label: 'All Sections' },
         { id: 'github', label: '🐙 All GitHub Repos' }
     ];
 
     const filteredProjects = useMemo(() => {
-        if (activeFilter === 'github') return [];
-        return allProjects.filter((p) => matchesFilter(p, activeFilter));
+        if (activeFilter === 'github' || activeFilter === 'all') return [];
+        return allProjects.filter((p) => matchesProjectFilter(p, activeFilter));
     }, [allProjects, activeFilter]);
+
+    const activeSectionMeta = useMemo(
+        () => PROJECT_SECTIONS.find((sec) => sec.id === activeFilter) || null,
+        [activeFilter]
+    );
 
     const availableLanguages = useMemo(() => {
         const counts = new Map();
@@ -260,7 +261,7 @@ export default function Projects() {
 
     const getCount = (id) => {
         if (id === 'github') return repoState.repos.length;
-        return allProjects.filter((p) => matchesFilter(p, id)).length;
+        return allProjects.filter((p) => matchesProjectFilter(p, id)).length;
     };
 
     const sourceRepoCount = useMemo(
@@ -274,7 +275,7 @@ export default function Projects() {
             <div className="container">
                 <h2 className="section-title"><span>03.</span> Projects</h2>
 
-                {/* Filter Navigation */}
+                {/* Category / Section Navigation */}
                 <div className="projects-filter">
                     {filterTabs.map((tab) => (
                         <button
@@ -399,11 +400,67 @@ export default function Projects() {
                             </div>
                         )}
                     </div>
-                ) : (
-                    <div className="projects-grid">
-                        {filteredProjects.map((project, index) => (
-                            <ProjectCard key={(project.repoName || project.title) + index} project={project} />
+                ) : activeFilter === 'all' ? (
+                    <div className="projects-sections-stack">
+                        {groupedSections.map((section) => (
+                            <div key={section.id} id={`projects-${section.id}`} className="project-group">
+                                <div className="project-group-header">
+                                    <div className="project-group-title-wrap">
+                                        <span className="project-group-icon" aria-hidden="true">{section.icon}</span>
+                                        <div>
+                                            <div className="project-group-title-row">
+                                                <h3 className="project-group-title">{section.label}</h3>
+                                                <span className="project-group-count">{section.projects.length}</span>
+                                            </div>
+                                            <p className="project-group-subtitle">{section.subtitle}</p>
+                                        </div>
+                                    </div>
+                                    <div className="project-group-divider" aria-hidden="true"></div>
+                                    <button
+                                        type="button"
+                                        className="project-group-action"
+                                        onClick={() => setActiveFilter(section.id)}
+                                    >
+                                        {`Focus ${section.label} →`}
+                                    </button>
+                                </div>
+                                <div className="projects-grid">
+                                    {section.projects.map((project, index) => (
+                                        <ProjectCard key={(project.repoName || project.title) + index} project={project} />
+                                    ))}
+                                </div>
+                            </div>
                         ))}
+                    </div>
+                ) : (
+                    <div className="project-group">
+                        {activeSectionMeta && (
+                            <div className="project-group-header">
+                                <div className="project-group-title-wrap">
+                                    <span className="project-group-icon" aria-hidden="true">{activeSectionMeta.icon}</span>
+                                    <div>
+                                        <div className="project-group-title-row">
+                                            <h3 className="project-group-title">{activeSectionMeta.label}</h3>
+                                            <span className="project-group-count">{filteredProjects.length}</span>
+                                        </div>
+                                        <p className="project-group-subtitle">{activeSectionMeta.subtitle}</p>
+                                    </div>
+                                </div>
+                                <div className="project-group-divider" aria-hidden="true"></div>
+                                <button
+                                    type="button"
+                                    className="project-group-action"
+                                    onClick={() => setActiveFilter('all')}
+                                >
+                                    ← All Sections
+                                </button>
+                            </div>
+                        )}
+                        <div className="projects-grid">
+                            {filteredProjects.map((project, index) => (
+                                <ProjectCard key={(project.repoName || project.title) + index} project={project} />
+                            ))}
+                        </div>
                     </div>
                 )}
 

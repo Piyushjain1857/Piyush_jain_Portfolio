@@ -22,8 +22,8 @@ His projects:
 6. Smart Infrastructure Monitoring: Civic issue reporting portal with JWT auth and Vite React frontend (React 18, Express, JWT)
 7. EMG-Controlled Bionic Hand: Surface EMG muscle-signal controlled 5-finger robotic hand with Arduino Uno, MyoWare sensor, and MG90S servos (C++, Arduino)
 8. Gemini Studio 2.5 Flash (GenAI-Basic): Glassmorphic Web AI Studio powered by Google Gemini 2.5 Flash & Python Flask REST API
-9. TaskFlow PRO & Password Strength Checker: Desktop 100vh productivity workspace (JS/Python) and FastAPI + React password entropy analyzer
-10. Student Record Management System (C), Express Book Store, FastAPI + React Finance App, KRMU Freshers Party, React Lifestyle Blog
+9. Password Strength Checker: FastAPI + React password entropy and security analyzer
+10. Student Record Management System (C), Express Book Store, FastAPI + React Finance App, KRMU Freshers Party
 11. Superpower AR Engine: Cinematic real-time superhero simulator (Python 3.12, Pygame)
 12. Chicken Roads & Mines: Arcade crossing and strategic grid games with procedural Web Audio synthesis (JavaScript, Canvas, CSS3)
 13. Limbo Reflex Game, Tic-Tac-Toe, Rock Paper Scissors: Neon interactive arcade games (JavaScript, HTML5, CSS3)
@@ -32,11 +32,10 @@ His projects:
 16. Agro AI: Computer vision and conversational LLM assistant for crop diagnostics (Python, FastAPI, React)
 17. Hostel Leave Management System (HLMS): Enterprise multi-portal campus leave system (React, Node.js, Express, PostgreSQL)
 18. FORTUNA: Gojek-inspired wealth manager with Neo-Brutalist UI and offline-first persistence (TypeScript, React, Vite)
-19. UniFlow X: AI-powered Digital Operating System for Universities (React, Node.js, TailwindCSS)
-20. PJ Social: Creator campaign verification portal (React, Node.js, Express)
-21. Text to SQL with Gemini, PDF Intelligence RAG, YouTube Transcriber & Summarizer: Gemini AI pipelines (Python, Google Gemini, Streamlit)
-22. StreamHub & Travel App: High-performance streaming and trip planning web apps (React, Vite, Framer Motion)
-23. Creative UI & Lifestyle: CLUBONIX, Maison Dorée, The Bodyline GYM, Inner Peace, Health Center.
+19. PJ Social: Creator campaign verification portal (React, Node.js, Express)
+20. Text to SQL with Gemini, PDF Intelligence RAG, YouTube Transcriber & Summarizer: Gemini AI pipelines (Python, Google Gemini, Streamlit)
+21. StreamHub: High-performance Netflix-inspired streaming platform (React, Vite, TMDB API)
+22. Creative UI & Lifestyle: CLUBONIX, Maison Dorée, The Bodyline GYM, Inner Peace, Health Center.
 
 Contact info: Email at Piyushjain1857@gmail.com or call +91 8595850153.
 Resume: Visitors can view or download Piyush's resume directly at /resume.pdf or by clicking the Resume button in the navigation bar.
